@@ -47,23 +47,6 @@ So the three branches are timed to merge into an even pattern on the shared sect
 bunches in practice, it's not built into the timetable; it would come from traffic and boarding
 delays on the street. Checking that needs real-time vehicle positions (see "What I'd do next").
 
-## Correction (December 2026)
-
-The first version of this README said direction 1 had about five times the service of
-direction 2, with 2-minute headways and "elevated bunching risk" at 9:00. That was a bug, not a
-finding:
-
-- Directions were guessed from each trip's first and last stop. Only the two most common
-  patterns got their own label, and every other trip, including buses going the opposite way,
-  was counted as direction 1. The code now uses GTFS's `direction_id` column. Current gtfs.de
-  exports leave that column out, so when it's missing the direction is worked out from stop
-  order instead (on the 2025 snapshot both methods agree for all 1,281 trips).
-- Headways were measured at each trip's first stop. With three different starting points those
-  times can't be compared, so they're now measured at one stop on the shared section.
-- The density counts added up the weekday, Saturday and Sunday timetables. They now count one
-  service day.
-- The analysed day was the busiest one in the feed (Thu 17 Apr 2025, the day before Good
-  Friday), which had extra trips. It's now a typical weekday, or any date you pass with `--date`.
 
 ## Data
 
