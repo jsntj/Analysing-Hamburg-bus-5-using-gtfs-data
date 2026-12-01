@@ -1,381 +1,162 @@
-# GTFS Bus 5 Workflow (Hamburg)
+# Hamburg bus 5 from GTFS timetable data
 
-This workspace is dedicated to one topic only: extracting and analyzing bus line 5 from a GTFS feed, focused on Hamburg.
+Bus 5 (Metrobus 5) runs from A Burgwedel through Niendorf, Lokstedt and Hoheluft to
+Hauptbahnhof/ZOB. This project takes the public German GTFS feed, cuts it down to this one line,
+and looks at two things:
 
-The workflow has four stages:
+1. How service is spread along the route and over the day.
+2. Whether the timetable itself has uneven gaps between buses, which would make bunching more
+   likely.
 
-1. Validate or filter source GTFS to Hamburg.
-2. Filter Hamburg GTFS to line 5 (bus).
-3. Build path and stop density analytics with maps and hourly charts.
-4. Quantify schedule-based bunching risk by direction and key stop.
+Everything here is based on the **scheduled timetable**, not on where buses actually were. More
+on what that means at the end.
 
-## Project Goal
+## What I found
 
-The goal is to produce a clean, reproducible pipeline that answers:
+All numbers are for a typical weekday (Wed 8 Jan 2025; 161 weekdays in the timetable have
+exactly the same 513 trips).
 
-- Where bus 5 runs most frequently in Hamburg.
-- How service intensity changes by hour.
-- Whether schedule spacing shows bunching-like patterns.
+**The line is symmetric.** 257 trips run towards Hauptbahnhof and 256 back. The hourly profile is
+very similar both ways, with a morning peak at 7-9 and a long afternoon peak from 13 to 18.
 
-## Summary 
+![Trips per hour by direction](output/bus5_density/bus5_hourly_by_direction.png)
 
-The pipeline ran from input folder and then output throguuh output folder for ease pipeline look.
-And This version : input folder runs on filtered only by Bus 5 (HH) only. 
+**It's really three overlapping services.** Not every bus runs the full length:
 
-### Bus 5 service is directional:
-- Direction 1 Burgwedel -> Hauptbahnhof/ZOB  
-- Direction 2 Hauptbahnhof/ZO  -> Burgwedel 
-### Pattern
-- Direction 1 has heavier and more compressed service patterns than Direction 2
-- Peak network activity is in the late afternoon (around 16:00), showing highest segment movement then.
-- Bunching risk is mostly moderate in Direction 1 during busy periods, while Direction 2 is generally low-risk except some late-evening spikes.
-- Key-stop heatmap shows most values are low overall, meaning widespread severe bunching is not dominant in this schedule, but there are specific hour-direction hotspots worth monitoring.
+| Pattern (towards Hauptbahnhof) | Trips |
+|---|---|
+| from A Burgwedel (full route) | 115 |
+| from Nedderfeld | 80 |
+| from U Niendorf Markt | 62 |
 
-## Scripts and Responsibilities
+The return direction mirrors this (109 / 86 / 60). So the outer end towards Burgwedel gets fewer
+than half the buses, and the full frequency only starts at Nedderfeld. The map shows the
+service stepping up as each branch joins:
 
-- filter_hamburg_gtfs.py
-	- Input: source GTFS folder.
-	- Output: Hamburg-only GTFS subset.
-	- Modes:
-		- strict: keep only stop_times rows at Hamburg stops.
-		- connected: keep full trips that touch Hamburg.
+![Trips per segment towards Hauptbahnhof](output/bus5_density/bus5_path_density_direction_0.png)
 
-- filter_bus5_gtfs.py
-	- Input: Hamburg GTFS subset.
-	- Output: line-specific GTFS subset (default line 5, route_type 3).
-	- Keeps GTFS integrity across routes, trips, stop_times, stops, agency, calendar, and calendar_dates.
+**The timetable is evenly spaced.** At a stop every trip passes, buses are scheduled every
+3.3 minutes in the peaks (18 an hour), every 5 minutes around midday, and every 10 minutes late
+in the evening. At that stop, in both directions over the whole day, there is exactly one
+scheduled gap shorter than 3 minutes. My
+bunching index (explained below) never goes above 0.07 out of 1.
 
-- analyze_bus5_density.py
-	- Input: bus 5 GTFS subset.
-	- Output: map and chart artifacts for density analysis.
-	- Includes:
-		- OSM basemap overlays.
-		- Direction split maps.
-		- Hourly density charts.
+![Bunching index by hour](output/bus5_density/bus5_bunching_hourly_direction.png)
 
-- bus5bunching.py
-	- Input: bus 5 GTFS subset.
-	- Output: bunching report CSVs and charts.
-	- Includes:
-		- Hourly bunching index by direction.
-		- Hourly bunching index by key stops.
+So the three branches are timed to merge into an even pattern on the shared section. If bus 5
+bunches in practice, it's not built into the timetable; it would come from traffic and boarding
+delays on the street. Checking that needs real-time vehicle positions (see "What I'd do next").
 
-- run_bus5_pipeline.py
-	- Orchestrates end-to-end run for stages 1 to 3.
-	- Bunching can be run as an additional command after pipeline completion.
+## Correction (December 2026)
 
-## Data Flow
+The first version of this README said direction 1 had about five times the service of
+direction 2, with 2-minute headways and "elevated bunching risk" at 9:00. That was a bug, not a
+finding:
 
-1. Source GTFS
-	 - input/
+- Directions were guessed from each trip's first and last stop. Only the two most common
+  patterns got their own label, and every other trip, including buses going the opposite way,
+  was counted as direction 1. The code now uses GTFS's `direction_id` column. Current gtfs.de
+  exports leave that column out, so when it's missing the direction is worked out from stop
+  order instead (on the 2025 snapshot both methods agree for all 1,281 trips).
+- Headways were measured at each trip's first stop. With three different starting points those
+  times can't be compared, so they're now measured at one stop on the shared section.
+- The density counts added up the weekday, Saturday and Sunday timetables. They now count one
+  service day.
+- The analysed day was the busiest one in the feed (Thu 17 Apr 2025, the day before Good
+  Friday), which had extra trips. It's now a typical weekday, or any date you pass with `--date`.
 
-2. Hamburg subset
-	 - output/gtfs_hamburg
+## Data
 
-3. Bus 5 subset
-	 - output/gtfs_5bus
+The data is the free **"Local transit Germany"** GTFS feed from [gtfs.de](https://gtfs.de/en/feeds/de_nv/),
+built from DELFI e.V.'s national dataset and published under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map tiles are
+© [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 
-4. Analytics outputs
-	 - output/bus5_density
+The full feed is about 320 MB zipped (2.4 GB of `stop_times.txt` alone), so it isn't in this
+repo. What is included is the bus 5 extract I used, in `input/gtfs5bus/`. It contains hvv's 2025
+timetable (valid 8 Jan to 13 Dec 2025).
 
-This layered design is intentional:
+gtfs.de updates the free feed weekly, and each version only covers about 30 days. If you
+download it today you'll get a different timetable, so your numbers won't match mine exactly.
+The snapshot is there so the results above can be reproduced.
 
-- Each stage can be validated independently.
-- Re-running downstream stages does not require repeating expensive upstream work.
-- Intermediate outputs are auditable and reusable.
+As a check, I also ran the full pipeline on the feed published 28 Nov 2026. A typical weekday
+there (Mon 30 Nov 2026) has 523 trips, 265 towards Hauptbahnhof and 258 back, and the bunching
+index again stays below 0.08 all day. Same picture as 2025.
 
-## Methodology (Detailed)
-
-### A) Hamburg filtering approach
-
-The Hamburg filter identifies stops within a configured geographic bounding box and keeps related records according to selected mode.
-
-- strict mode:
-	- Keeps only stop_times rows whose stop_id is in Hamburg.
-	- Produces a geographically strict subset.
-
-- connected mode:
-	- Selects trips that visit at least one Hamburg stop.
-	- Keeps all stop_times for those trips, including out-of-bounds sections.
-	- Produces an operationally connected subset.
-
-### B) Bus 5 filtering approach
-
-The line filter starts from routes where:
-
-- route_short_name equals target line (default 5), and
-- route_type equals 3 (bus) unless route_type is set to all.
-
-Then it cascades through dependent GTFS tables:
-
-1. trips linked to selected routes.
-2. stop_times linked to selected trips.
-3. stops referenced by selected stop_times.
-4. agency rows referenced by selected routes.
-5. calendar and calendar_dates rows referenced by selected trips.
-
-This preserves a valid GTFS subset for line-specific analysis.
-
-### C) Density analysis approach
-
-For every selected trip:
-
-1. Stop_times are ordered by stop_sequence.
-2. Consecutive stop pairs define directed segments.
-3. Segment frequency counts how often each edge is traversed.
-4. Stop frequency counts how often each stop is visited.
-
-Direction split is inferred from first-stop to last-stop pairs:
-
-- The two most common origin-destination patterns are treated as opposite directions.
-
-Hourly analysis:
-
-- Segment traversals are bucketed by hour of departure time.
-- Aggregated for all trips and by inferred direction.
-
-Map rendering:
-
-- OSM raster tiles are fetched at runtime.
-- Line and stop densities are drawn over tile basemap.
-- Color and line thickness encode intensity.
-
-### D) Bunching analysis approach
-
-Important: this is schedule-based bunching risk, not realtime observed bunching.
-
-Peak date selection:
-
-- The script computes scheduled trips per service day from calendar plus calendar_dates.
-- It chooses the day with highest scheduled trip volume.
-
-Headway construction:
-
-- Direction-level metrics use trip-start departure times.
-- Key-stop metrics use departure times at that stop.
-- Hourly headways are consecutive gaps within each hour.
-
-Metrics per hour:
-
-- departures
-- headways_n
-- mean_headway_min
-- median_headway_min
-- cv_headway (coefficient of variation)
-- short_ratio (fraction of headways below threshold, default 3 minutes)
-
-Bunching index:
-
-- Combines short headway ratio and headway variability.
-- Formula:
-	- cv_component = min(cv_headway, 2.0) / 2.0
-	- bunching_index = 0.6 * short_ratio + 0.4 * cv_component
-- Index range is 0 to 1.
-
-Interpretation guide:
-
-- 0.00 to 0.20: low bunching risk.
-- 0.20 to 0.50: moderate bunching risk.
-- 0.50 to 1.00: elevated bunching risk.
-
-## Analysis Results (output/bus5_density)
-
-All findings below are derived from the hvv snapshot `2025-1-8T8:30:28`, with scheduled service dates spanning 2025-01-08 to 2025-12-13. Results reflect scheduled service, not realtime observations.
-
-### Route Overview
-
-- Operator: Hamburger Verkehrsverbund (hvv)
-- Route id: 1369_3 (route_short_name 5, bus)
-- Total scheduled trips in dataset: 1,281
-- Unique stops served: 65
-- Unique path segments: 63
-- Detected directions: 2 (A Burgwedel → Hauptbahnhof/ZOB and Hauptbahnhof/ZOB → A Burgwedel)
-
-### Direction Asymmetry
-
-The two directions differ significantly in both coverage and volume:
-
-| Direction | Segment traversals | Unique segments |
-|---|---|---|
-| Direction 1 — A Burgwedel → Hauptbahnhof/ZOB | 22,400 | 62 |
-| Direction 2 — Hauptbahnhof/ZOB → A Burgwedel | 8,004 | 29 |
-
-Direction 1 still dominates the route. It covers more than twice as many unique segments and generates nearly three times the traversal volume, which indicates the longer branch pattern remains concentrated on the Nedderfeld corridor.
-
-### Stop and Segment Density
-
-The highest-volume stop and segment counts are concentrated on the inbound branch:
-
-- Nedderfeld — 646 trip occurrences (rank 1)
-- Siemersplatz — 646 trip occurrences (rank 2)
-- Brunsberg — 646 trip occurrences (rank 3)
-
-The top segment remains Nedderfeld → Siemersplatz with 646 traversals, followed by a continuous chain of equally busy inbound segments toward the city centre.
-
-This pattern means the directional imbalance is strong enough that branch-specific stops outrank the common trunk when stop IDs are counted separately by platform and direction.
-
-### Hourly Service Intensity
-
-Peak hour for segment activity: 16:00 with 1,974 traversals across all directions.
-
-Service profile by time window:
-
-- Night (00:00-04:00): Low activity. Direction 1 keeps limited service, while direction 2 disappears from 01:00 to 03:00 and has only a single departure around 04:00.
-- Early morning (05:00-06:00): Both directions resume building toward the peak.
-- Morning peak (07:00-09:00): Segment activity rises quickly from 1,291 at 07:00 to 1,899 at 09:00.
-- Afternoon plateau (13:00-18:00): The strongest sustained demand window, with every hour between 1,942 and 1,974 traversals.
-- Evening taper (19:00-23:00): Activity falls from 1,773 to 645 traversals per hour.
-
-The asymmetry in daytime frequency is still notable. Direction 1 reaches 29 to 30 departures per hour in the busiest windows, while direction 2 stays close to a six-buses-per-hour clock-face pattern for most of the day.
-
-### Bunching Risk (peak date 2025-04-17, 537 scheduled trips)
-
-#### Direction 1 — A Burgwedel → Hauptbahnhof/ZOB
-
-Direction 1 shows clear bunching pressure in the busiest daytime windows:
-
-- 07:00 to 09:00: Bunching index rises from 0.4977 to 0.5402. Mean headway is about 2 minutes, and the short-headway ratio reaches 79.3% at 09:00.
-- 13:00 and 18:00 to 20:00: Risk returns after midday, with moderate-to-high values between 0.4710 and 0.4943 as short gaps remain common.
-- Off-peak hours: Risk drops sharply once the timetable opens back up, especially after 21:00.
-
-Hour 09 is the single worst direction-level hour (index 0.5402), which pushes this snapshot into the elevated-risk band.
-
-At the selected key-stop level, maxima remain low in this snapshot:
-
-| Stop | Peak hour | Bunching index | Short ratio |
-|---|---|---|---|
-| Brunsberg | 06:00 | 0.069 | 0.000 |
-| Nedderfeld | 06:00 | 0.075 | 0.000 |
-| Siemersplatz | 06:00 | 0.069 | 0.000 |
-| Veilchenweg (Ost) | 06:00 | 0.069 | 0.000 |
-
-That gap between route-level and key-stop results suggests the strongest schedule compression is visible at trip origins and branch departure sequencing, not as a broad all-stop problem at the selected stop slices.
-
-#### Direction 2 — Hauptbahnhof/ZOB → A Burgwedel
-
-Direction 2 shows no meaningful bunching risk at any hour:
-
-- Daytime (05:00-20:00): Headways are uniformly 10 minutes (CV near 0.00, bunching index 0.00-0.04).
-- Maximum index across all 24 hours: 0.0963 at 00:00, with the rest of the day remaining well inside the low-risk range.
-
-This direction operates as a fixed-interval, clock-face service with predictable, evenly spaced departures.
-
-#### Summary
-
-| Metric | Direction 1 | Direction 2 |
-|---|---|---|
-| Peak bunching index | 0.540 (09:00) | 0.096 (00:00) |
-| Risk classification | Elevated at peak, otherwise moderate | Low |
-| Mean peak headway | 2.0 min | 13.5 min |
-| Hours with index > 0.40 | 6 of 24 | 0 of 24 |
-| Service gap (no trips) | None | 01:00-03:00 |
-
-The core finding remains the same in the 2025 snapshot: the high-frequency inbound pattern toward Hauptbahnhof/ZOB creates structurally compressed headways, while the opposite direction stays close to a regular 10-minute timetable and avoids bunching risk.
-
-## Install
+## Running it
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run Commands
-
-### Full core pipeline (stages 1 to 3)
+**From the included snapshot** (quick, no download):
 
 ```bash
 python run_bus5_pipeline.py
 ```
 
-### Full core pipeline with explicit options
+**From the full feed:** download <https://download.gtfs.de/germany/nv_free/latest.zip>, unzip it
+to `input/gtfs_de/`, then:
 
 ```bash
-python run_bus5_pipeline.py --hamburg-mode strict --line 5 --route-type 3 --zoom 13
+python run_bus5_pipeline.py --source-gtfs input/gtfs_de
 ```
 
-### Run bunching analysis (stage 4)
+This filters the feed to Hamburg (`output/gtfs_hamburg/`), then to bus 5 (`output/gtfs_5bus/`),
+then runs both analyses. Filtering reads the whole 2.4 GB `stop_times.txt`, which took about
+3 minutes on my laptop.
 
-```bash
-python bus5bunching.py --gtfs-dir output/gtfs_5bus --output-dir output/bus5_density --line 5 --route-type 3 --short-headway-min 3 --key-stops-per-direction 4
-```
+Useful options: `--date 2025-03-15` analyses a specific day (e.g. a Saturday), `--line` picks
+another line, and `bus5bunching.py --reference-stop "U Gänsemarkt"` measures headways at a stop
+of your choice.
 
-## Output Artifacts
+Maps download tiles from OpenStreetMap and cache them in `.tile_cache/`. Please set
+`OSM_USER_AGENT` to something that identifies you if you run it a lot, as the
+[tile usage policy](https://operations.osmfoundation.org/policies/tiles/) asks.
 
-### Density outputs
+## How it works
 
-- bus5_path_density.png: route-wide segment intensity map showing where bus 5 travels most often.
-- bus5_stop_density.png: route-wide stop activity map showing which stops receive the most scheduled visits.
-- bus5_path_density_direction_1.png: direction 1 segment map highlighting the heavier inbound branch toward Hauptbahnhof/ZOB.
-- bus5_path_density_direction_2.png: direction 2 segment map showing the shorter outbound pattern back toward A Burgwedel.
-- bus5_stop_density_direction_1.png: direction 1 stop map showing which inbound stops concentrate the most service.
-- bus5_stop_density_direction_2.png: direction 2 stop map showing stop activity on the outbound return pattern.
-- bus5_hourly_activity.png: all-direction hourly segment volume chart showing when scheduled movement is highest.
-- bus5_hourly_by_direction.png: hourly comparison chart showing how strongly the two directions differ by time of day.
-- bus5_top_stops.csv: ranked table of the busiest stops by scheduled trip occurrences.
-- bus5_top_segments.csv: ranked table of the busiest stop-to-stop segments by scheduled traversals.
-- bus5_hourly_activity.csv: numeric hourly totals behind the activity charts for reuse in other analysis.
-- bus5_density_summary.txt: compact text summary of the main density findings and detected route structure.
+| Script | What it does |
+|---|---|
+| `filter_hamburg_gtfs.py` | Keeps stops inside a Hamburg bounding box. `strict` keeps only those stops; `connected` keeps whole trips that touch Hamburg. |
+| `filter_bus5_gtfs.py` | Keeps one line (`route_short_name` 5, `route_type` 3 = bus) and the trips, stop times, stops, agency and calendar rows that belong to it. |
+| `analyze_bus5_density.py` | Counts trips per stop and per stop-to-stop segment for one day, by hour and direction, and draws the maps and charts. |
+| `bus5bunching.py` | Computes scheduled headways per hour, by direction and at the busiest stops. |
+| `gtfs_common.py` | Shared code: picking the service day, working out which trips run on it, and direction labels (from `direction_id`, or from stop order if the feed doesn't have it). |
+| `run_bus5_pipeline.py` | Runs everything in order. |
 
-### Bunching outputs
+Some details that matter:
 
-- bus5_bunching_hourly_direction.csv: hourly route-direction bunching metrics built from trip-start headways.
-- bus5_bunching_hourly_keystops.csv: hourly key-stop bunching metrics showing where stop-level schedule compression is strongest.
-- bus5_bunching_hourly_direction.png: direction-level bunching chart showing when each direction is most at risk.
-- bus5_bunching_keystops_heatmap.png: heatmap of key-stop bunching intensity by hour for quick hotspot scanning.
-- bus5_bunching_summary.txt: short text briefing with the peak scheduled day and worst direction/key-stop bunching results.
+- **Service day.** GTFS stores timetables as patterns (weekdays, Saturdays...) plus exceptions in
+  `calendar_dates.txt`. The scripts expand these into real dates and analyse one date. The
+  default is the most common weekday trip count, which avoids holidays and one-off days.
+- **Times after midnight.** GTFS writes a 00:30 trip that belongs to the previous day as
+  `24:30:00`. The scripts handle that.
+- **Headways.** For each hour, the gap between consecutive departures at a stop. A gap is counted
+  in the hour of the later bus, so gaps across an hour boundary aren't lost.
+- **Bunching index.** My own simple score, not a standard measure:
+  `0.6 × (share of gaps under 3 min) + 0.4 × min(CV of gaps, 2) / 2`, where CV is the standard
+  deviation of the gaps divided by their mean. 0 means perfectly even, 1 means very uneven. The
+  weights are a judgement call; the short-gap share and CV are in the CSVs if you'd rather
+  look at them directly.
 
-## Figures Included In Repository
+## Outputs
 
-Generated output files are written to `output/bus5_density` and embedded below.
+Everything goes to `output/bus5_density/`:
 
-### Density maps and charts
+- `bus5_path_density*.png`, `bus5_stop_density*.png`: maps for all trips and per direction
+  (`direction_0` = towards Hauptbahnhof, `direction_1` = towards Burgwedel)
+- `bus5_hourly_activity.png`, `bus5_hourly_by_direction.png` and `.csv`: segment traversals per hour
+- `bus5_top_stops.csv`, `bus5_top_segments.csv`: busiest stops and segments
+- `bus5_bunching_hourly_direction.csv/.png`: headway stats per hour at the reference stop
+- `bus5_bunching_hourly_keystops.csv`, `bus5_bunching_keystops_heatmap.png`: the same at the four
+  busiest stops per direction
+- `bus5_density_summary.txt`, `bus5_bunching_summary.txt`: short text summaries
 
-![Bus 5 Path Density](output/bus5_density/bus5_path_density.png)
-![Bus 5 Stop Density](output/bus5_density/bus5_stop_density.png)
-![Bus 5 Hourly Activity](output/bus5_density/bus5_hourly_activity.png)
-![Bus 5 Hourly Activity By Direction](output/bus5_density/bus5_hourly_by_direction.png)
+## What I'd do next
 
-### Direction-specific maps
-
-![Path Density Direction 1](output/bus5_density/bus5_path_density_direction_1.png)
-![Path Density Direction 2](output/bus5_density/bus5_path_density_direction_2.png)
-![Stop Density Direction 1](output/bus5_density/bus5_stop_density_direction_1.png)
-![Stop Density Direction 2](output/bus5_density/bus5_stop_density_direction_2.png)
-
-### Bunching visuals
-
-![Hourly Bunching By Direction](output/bus5_density/bus5_bunching_hourly_direction.png)
-![Bunching Heatmap By Key Stops](output/bus5_density/bus5_bunching_keystops_heatmap.png)
-
-## Practical Notes
-
-- GTFS times may exceed 24:00:00 for post-midnight service on same service day.
-- Basemap tiles are fetched from OpenStreetMap at runtime and require network access.
-- For observed bunching validation, add realtime AVL data and compare scheduled vs actual headways.
-
-## GitHub Publishing Setup
-
-This repository is configured to publish code plus selected generated figures.
-
-- Large local data folders are ignored by git:
-	- input
-	- output
-- Python environment and cache folders are ignored:
-	- .venv
-	- __pycache__
-
-If you want to share sample data, add a small anonymized sample folder and update commands to point to that sample path.
-
-### Suggested First Push
-
-Run these commands in this folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: GTFS bus 5 Hamburg workflow"
-git branch -M main
-git remote add origin <your-github-repo-url>
-git push -u origin main
-```
-
-
+- Compare against real-time vehicle data (a GTFS-Realtime feed or logged departure times) to see
+  whether buses actually bunch on the shared section, and where.
+- Look at Saturdays and Sundays with `--date`.
+- Run the same comparison for other Metrobus lines.

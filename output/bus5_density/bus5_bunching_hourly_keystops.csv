@@ -1,193 +1,193 @@
 direction,stop_id,stop_name,hour,departures,headways_n,mean_headway_min,median_headway_min,cv_headway,short_ratio,bunching_index
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,0,4,3,15.667,17.0,0.267,0.0,0.0535
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,1,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,2,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,3,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,4,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,5,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,6,8,7,7.143,5.0,0.346,0.0,0.0693
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,7,17,16,3.5,3.0,0.175,0.0,0.035
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,8,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,9,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,10,14,13,4.231,5.0,0.21,0.0,0.0421
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,11,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,12,15,14,4.071,4.0,0.217,0.0,0.0434
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,13,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,14,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,15,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,16,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,17,17,16,3.438,3.0,0.144,0.0,0.0289
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,18,16,15,3.8,4.0,0.172,0.0,0.0344
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,19,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,20,8,7,7.857,10.0,0.315,0.0,0.063
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,21,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,22,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90017::900066,Brunsberg,23,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,0,4,3,15.667,17.0,0.267,0.0,0.0535
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,1,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,2,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,3,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,4,3,2,19.5,19.5,0.026,0.0,0.0051
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,5,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,6,9,8,6.75,5.0,0.376,0.0,0.0752
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,7,17,16,3.375,3.0,0.143,0.0,0.0287
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,8,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,9,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,10,14,13,4.385,5.0,0.191,0.0,0.0381
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,11,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,12,15,14,3.929,4.0,0.225,0.0,0.045
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,13,18,17,3.235,3.0,0.131,0.0,0.0262
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,14,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,15,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,16,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,17,17,16,3.5,3.0,0.175,0.0,0.035
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,18,16,15,3.867,4.0,0.186,0.0,0.0371
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,19,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,20,7,6,8.333,10.0,0.283,0.0,0.0566
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,21,6,5,10.2,10.0,0.039,0.0,0.0078
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,22,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91015::910061,Nedderfeld,23,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,0,4,3,15.667,17.0,0.267,0.0,0.0535
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,1,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,2,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,3,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,4,3,2,19.5,19.5,0.026,0.0,0.0051
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,5,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,6,8,7,7.143,5.0,0.346,0.0,0.0693
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,7,18,17,3.471,3.0,0.175,0.0,0.0349
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,8,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,9,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,10,14,13,4.385,5.0,0.191,0.0,0.0381
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,11,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,12,15,14,3.929,4.0,0.225,0.0,0.045
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,13,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,14,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,15,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,16,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,17,17,16,3.438,3.0,0.144,0.0,0.0289
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,18,15,14,3.786,4.0,0.178,0.0,0.0356
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,19,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,20,8,7,7.857,10.0,0.315,0.0,0.063
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,21,6,5,10.2,10.0,0.039,0.0,0.0078
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,22,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:91016:1:900007,Siemersplatz,23,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),0,4,3,15.667,17.0,0.267,0.0,0.0535
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),1,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),2,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),3,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),4,3,2,20.0,20.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),5,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),6,8,7,7.143,5.0,0.346,0.0,0.0693
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),7,17,16,3.5,3.0,0.175,0.0,0.035
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),8,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),9,18,17,3.294,3.0,0.138,0.0,0.0277
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),10,14,13,4.231,5.0,0.21,0.0,0.0421
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),11,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),12,15,14,4.071,4.0,0.217,0.0,0.0434
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),13,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),14,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),15,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),16,18,17,3.353,3.0,0.143,0.0,0.0285
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),17,17,16,3.438,3.0,0.144,0.0,0.0289
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),18,16,15,3.8,4.0,0.172,0.0,0.0344
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),19,12,11,5.0,5.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),20,8,7,7.857,10.0,0.315,0.0,0.063
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),21,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),22,6,5,10.0,10.0,0.0,0.0,0.0
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB,de:02000:90016::900064,Veilchenweg (Ost),23,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,0,2,1,20.0,20.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,1,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,2,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,3,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,4,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,5,6,5,10.6,10.0,0.113,0.0,0.0226
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,6,5,4,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,7,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,8,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,9,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,10,7,6,9.833,10.0,0.038,0.0,0.0076
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,11,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,12,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,13,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,14,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,15,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,16,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,17,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,18,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,19,5,4,11.25,10.0,0.192,0.0,0.0385
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,20,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,21,5,4,12.5,10.0,0.346,0.0,0.0693
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,22,3,2,15.0,15.0,0.333,0.0,0.0667
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11002::110002,Gerhart-Hauptmann-Platz,23,4,3,16.667,20.0,0.283,0.0,0.0566
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,0,2,1,20.0,20.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,1,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,2,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,3,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,4,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,5,6,5,10.6,10.0,0.113,0.0,0.0226
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,6,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,7,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,8,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,9,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,10,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,11,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,12,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,13,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,14,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,15,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,16,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,17,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,18,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,19,5,4,11.25,10.0,0.192,0.0,0.0385
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,20,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,21,5,4,12.5,10.0,0.346,0.0,0.0693
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,22,3,2,15.0,15.0,0.333,0.0,0.0667
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11001::110001,HBF/Mönckebergstraße,23,4,3,16.667,20.0,0.283,0.0,0.0566
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,0,3,2,13.5,13.5,0.481,0.0,0.0963
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,1,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,2,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,3,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,4,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,5,6,5,10.6,10.0,0.113,0.0,0.0226
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,6,6,5,9.8,10.0,0.041,0.0,0.0082
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,7,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,8,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,9,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,10,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,11,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,12,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,13,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,14,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,15,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,16,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,17,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,18,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,19,5,4,11.25,10.0,0.192,0.0,0.0385
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,20,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,21,5,4,12.75,10.0,0.374,0.0,0.0747
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,22,3,2,15.0,15.0,0.333,0.0,0.0667
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:10002:3:100028,Hauptbahnhof/ZOB,23,4,3,16.667,20.0,0.283,0.0,0.0566
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,0,2,1,20.0,20.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,1,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,2,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,3,0,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,4,1,0,0.0,0.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,5,5,4,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,6,6,5,10.4,10.0,0.077,0.0,0.0154
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,7,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,8,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,9,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,10,6,5,9.8,10.0,0.041,0.0,0.0082
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,11,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,12,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,13,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,14,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,15,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,16,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,17,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,18,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,19,6,5,11.0,10.0,0.182,0.0,0.0364
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,20,6,5,10.0,10.0,0.0,0.0,0.0
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,21,5,4,12.5,10.0,0.346,0.0,0.0693
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,22,3,2,15.0,15.0,0.333,0.0,0.0667
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel,de:02000:11003:1:110028,Rathausmarkt,23,4,3,16.667,20.0,0.283,0.0,0.0566
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,0,3,3,13.333,10.0,0.354,0.0,0.0707
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,1,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,4,3,2,20.0,20.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,5,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,6,8,8,7.5,7.5,0.333,0.0,0.0667
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,7,17,17,3.588,3.0,0.193,0.0,0.0385
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,8,18,18,3.278,3.0,0.137,0.0,0.0273
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,10,14,14,4.214,4.5,0.204,0.0,0.0408
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,12,15,15,4.133,4.0,0.214,0.0,0.0428
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,13,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,17,17,17,3.412,3.0,0.144,0.0,0.0289
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,18,16,16,3.812,4.0,0.166,0.0,0.0333
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,19,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,20,8,8,7.5,7.5,0.333,0.0,0.0667
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,21,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90017::900066,Brunsberg,23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,0,3,3,13.333,10.0,0.354,0.0,0.0707
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,1,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,4,3,2,19.5,19.5,0.026,0.0,0.0051
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,5,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,6,9,9,7.111,5.0,0.366,0.0,0.0732
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,7,17,17,3.471,3.0,0.175,0.0,0.0349
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,8,18,18,3.389,3.0,0.144,0.0,0.0288
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,10,14,14,4.286,5.0,0.205,0.0,0.0411
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,12,15,15,4.0,4.0,0.224,0.0,0.0447
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,13,18,18,3.278,3.0,0.137,0.0,0.0273
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,17,17,17,3.529,3.0,0.172,0.0,0.0343
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,18,16,16,3.875,4.0,0.18,0.0,0.0359
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,19,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,20,7,7,7.857,10.0,0.315,0.0,0.063
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,21,6,6,10.167,10.0,0.037,0.0,0.0073
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91015::910061,Nedderfeld,23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,0,3,3,13.333,10.0,0.354,0.0,0.0707
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,1,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,4,3,2,19.5,19.5,0.026,0.0,0.0051
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,5,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,6,8,8,7.5,7.5,0.333,0.0,0.0667
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,7,18,18,3.556,3.0,0.193,0.0,0.0385
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,8,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,10,14,14,4.286,5.0,0.205,0.0,0.0411
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,12,15,15,4.0,4.0,0.224,0.0,0.0447
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,13,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,17,17,17,3.471,3.0,0.144,0.0,0.0288
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,18,15,15,3.8,4.0,0.172,0.0,0.0344
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,19,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,20,8,8,7.5,7.5,0.333,0.0,0.0667
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,21,6,6,10.167,10.0,0.037,0.0,0.0073
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:91016:1:900007,Siemersplatz,23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),0,3,3,13.333,10.0,0.354,0.0,0.0707
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),1,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),4,3,2,20.0,20.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),5,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),6,8,8,7.5,7.5,0.333,0.0,0.0667
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),7,17,17,3.588,3.0,0.193,0.0,0.0385
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),8,18,18,3.278,3.0,0.137,0.0,0.0273
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),10,14,14,4.214,4.5,0.204,0.0,0.0408
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),12,15,15,4.133,4.0,0.214,0.0,0.0428
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),13,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),17,17,17,3.412,3.0,0.144,0.0,0.0289
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),18,16,16,3.812,4.0,0.166,0.0,0.0333
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),19,12,12,5.0,5.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),20,8,8,7.5,7.5,0.333,0.0,0.0667
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),21,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_0 (to Hauptbahnhof/ZOB),de:02000:90016::900064,Veilchenweg (Ost),23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,0,2,2,20.0,20.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,1,1,1,27.0,27.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,4,1,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,5,6,6,12.167,10.0,0.302,0.0,0.0603
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,6,6,6,9.5,10.0,0.225,0.0,0.0451
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,7,15,15,4.133,4.0,0.214,0.0,0.0428
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,8,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,10,13,13,4.769,5.0,0.121,0.0,0.0241
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,12,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,13,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,17,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,18,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,19,13,13,4.615,5.0,0.181,0.0,0.0362
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,20,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,21,6,6,9.167,10.0,0.203,0.0,0.0407
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11002::110002,Gerhart-Hauptmann-Platz,23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,0,2,2,20.0,20.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,1,1,1,27.0,27.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,4,1,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,5,6,6,12.167,10.0,0.302,0.0,0.0603
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,6,7,7,8.857,10.0,0.286,0.0,0.0572
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,7,15,15,4.0,4.0,0.224,0.0,0.0447
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,8,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,10,12,12,4.917,5.0,0.056,0.0,0.0112
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,12,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,13,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,17,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,18,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,19,13,13,4.615,5.0,0.181,0.0,0.0362
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,20,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,21,6,6,9.167,10.0,0.203,0.0,0.0407
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11001::110001,HBF/Mönckebergstraße,23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,0,3,3,22.333,20.0,0.148,0.0,0.0296
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,1,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,4,1,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,5,6,6,12.167,10.0,0.302,0.0,0.0603
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,6,7,7,8.714,10.0,0.286,0.0,0.0572
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,7,15,15,4.0,4.0,0.224,0.0,0.0447
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,8,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,10,12,12,4.917,5.0,0.056,0.0,0.0112
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,12,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,13,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,17,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,18,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,19,13,13,4.615,5.0,0.181,0.0,0.0362
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,20,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,21,6,6,9.333,10.0,0.211,0.0,0.0423
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:10002:3:100028,Hauptbahnhof/ZOB,23,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,0,2,2,20.0,20.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,1,1,1,27.0,27.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,2,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,3,0,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,4,1,0,0.0,0.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,5,5,5,12.0,10.0,0.333,0.0,0.0667
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,6,7,7,10.0,10.0,0.233,0.0,0.0466
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,7,15,15,4.133,4.0,0.214,0.0,0.0428
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,8,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,9,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,10,12,12,4.75,5.0,0.125,0.0,0.0251
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,11,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,12,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,13,18,18,3.444,3.0,0.174,0.0,0.0347
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,14,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,15,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,16,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,17,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,18,18,18,3.333,3.0,0.141,0.0,0.0283
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,19,13,13,4.462,5.0,0.208,0.0,0.0417
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,20,12,12,5.0,5.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,21,7,7,8.571,10.0,0.264,0.0,0.0527
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,22,6,6,10.0,10.0,0.0,0.0,0.0
+direction_1 (to A Burgwedel),de:02000:11003:1:110028,Rathausmarkt,23,6,6,10.0,10.0,0.0,0.0,0.0

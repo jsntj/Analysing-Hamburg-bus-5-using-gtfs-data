@@ -1,15 +1,16 @@
-Bus line density analysis
+Bus line density analysis (one service day, scheduled timetable)
 ============================================================
+Service day: 2025-01-08 (Wednesday), typical weekday (161 weekdays have exactly 513 trips)
 Matched routes: 1
-Matched trips: 1281
+Trips running that day: 513
 Unique active stops: 65
 Unique path segments: 63
 Detected directions: 2
 Routes:
 - route_id=1369_3, agency=Hamburger Verkehrsverbund (hvv), long_name=%AB Burgwedel > %UB Niendorf Markt > Hoheluft > Hauptbahnhof
-Top stop: Nedderfeld (de:02000:91015::910061) with 646 trip occurrences
-Top segment: Nedderfeld -> Siemersplatz with 646 trip occurrences
-Peak hour: 16:00 with 1974 segment traversals
+Top stop: Nedderfeld (de:02000:91015::910061) with 257 trip occurrences
+Top segment: Nedderfeld -> Siemersplatz with 257 trip occurrences
+Peak hour: 08:00 with 822 segment traversals
 Directions:
-- direction_1: A Burgwedel -> Hauptbahnhof/ZOB: 22400 segment traversals across 62 unique segments
-- direction_2: Hauptbahnhof/ZOB -> A Burgwedel: 8004 segment traversals across 29 unique segments
+- direction_0 (to Hauptbahnhof/ZOB): 6387 segment traversals across 32 unique segments
+- direction_1 (to A Burgwedel): 5832 segment traversals across 31 unique segments

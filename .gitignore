@@ -1,0 +1,14 @@
+# full feed from gtfs.de (2.4 GB unzipped) and anything filtered from it
+*.zip
+input/*
+!input/gtfs5bus/
+output/gtfs_hamburg/
+output/gtfs_5bus/
+
+# map tiles downloaded from OpenStreetMap (cached so reruns don't refetch them)
+.tile_cache/
+
+# Python
+.venv/
+venv/
+__pycache__/
