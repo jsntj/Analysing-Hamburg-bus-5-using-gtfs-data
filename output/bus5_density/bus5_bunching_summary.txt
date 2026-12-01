@@ -1,20 +1,23 @@
-Bus 5 bunching report
+Bus 5 bunching report (scheduled timetable, not real-time)
 ============================================================
-Peak scheduled date: 2025-04-17
-Peak scheduled trips: 537
+Service date: 2025-01-08 (Wednesday), typical weekday (161 weekdays have exactly 513 trips)
+Scheduled trips that day: 513
+  direction_0 (to Hauptbahnhof/ZOB): 257 trips
+  direction_1 (to A Burgwedel): 256 trips
+Route-level headways measured at: Veilchenweg (Ost)
 
-Direction-level peak bunching by hour
+Direction-level worst hour (at the reference stop)
 ------------------------------------------------------------
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB | hour=09 | bunching_index=0.5402 | short_ratio=0.793 | cv=0.322
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel | hour=00 | bunching_index=0.0963 | short_ratio=0.0 | cv=0.481
+direction_0 (to Hauptbahnhof/ZOB) | hour=00 | bunching_index=0.0707 | short_ratio=0.0 | cv=0.354
+direction_1 (to A Burgwedel) | hour=07 | bunching_index=0.0725 | short_ratio=0.0 | cv=0.362
 
 Key-stop peak bunching by hour
 ------------------------------------------------------------
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB | Brunsberg (de:02000:90017::900066) | hour=06 | bunching_index=0.0693 | short_ratio=0.0 | cv=0.346
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB | Nedderfeld (de:02000:91015::910061) | hour=06 | bunching_index=0.0752 | short_ratio=0.0 | cv=0.376
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB | Siemersplatz (de:02000:91016:1:900007) | hour=06 | bunching_index=0.0693 | short_ratio=0.0 | cv=0.346
-direction_1: A Burgwedel -> Hauptbahnhof/ZOB | Veilchenweg (Ost) (de:02000:90016::900064) | hour=06 | bunching_index=0.0693 | short_ratio=0.0 | cv=0.346
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel | Gerhart-Hauptmann-Platz (de:02000:11002::110002) | hour=21 | bunching_index=0.0693 | short_ratio=0.0 | cv=0.346
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel | HBF/Mönckebergstraße (de:02000:11001::110001) | hour=21 | bunching_index=0.0693 | short_ratio=0.0 | cv=0.346
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel | Hauptbahnhof/ZOB (de:02000:10002:3:100028) | hour=00 | bunching_index=0.0963 | short_ratio=0.0 | cv=0.481
-direction_2: Hauptbahnhof/ZOB -> A Burgwedel | Rathausmarkt (de:02000:11003:1:110028) | hour=21 | bunching_index=0.0693 | short_ratio=0.0 | cv=0.346
+direction_0 (to Hauptbahnhof/ZOB) | Brunsberg (de:02000:90017::900066) | hour=00 | bunching_index=0.0707 | short_ratio=0.0 | cv=0.354
+direction_0 (to Hauptbahnhof/ZOB) | Nedderfeld (de:02000:91015::910061) | hour=06 | bunching_index=0.0732 | short_ratio=0.0 | cv=0.366
+direction_0 (to Hauptbahnhof/ZOB) | Siemersplatz (de:02000:91016:1:900007) | hour=00 | bunching_index=0.0707 | short_ratio=0.0 | cv=0.354
+direction_0 (to Hauptbahnhof/ZOB) | Veilchenweg (Ost) (de:02000:90016::900064) | hour=00 | bunching_index=0.0707 | short_ratio=0.0 | cv=0.354
+direction_1 (to A Burgwedel) | Gerhart-Hauptmann-Platz (de:02000:11002::110002) | hour=05 | bunching_index=0.0603 | short_ratio=0.0 | cv=0.302
+direction_1 (to A Burgwedel) | HBF/Mönckebergstraße (de:02000:11001::110001) | hour=05 | bunching_index=0.0603 | short_ratio=0.0 | cv=0.302
+direction_1 (to A Burgwedel) | Hauptbahnhof/ZOB (de:02000:10002:3:100028) | hour=05 | bunching_index=0.0603 | short_ratio=0.0 | cv=0.302
+direction_1 (to A Burgwedel) | Rathausmarkt (de:02000:11003:1:110028) | hour=05 | bunching_index=0.0667 | short_ratio=0.0 | cv=0.333

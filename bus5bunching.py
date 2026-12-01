@@ -4,17 +4,36 @@ import argparse
 import csv
 import statistics
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+
+from gtfs_common import (
+    active_dates_by_service,
+    direction_labels,
+    parse_time_to_seconds,
+    pick_service_date,
+    read_rows,
+)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Compute hourly bus bunching metrics for bus 5 by direction and key stops."
     )
-    parser.add_argument("--gtfs-dir", default="output/gtfs_5bus", help="Path to GTFS folder.")
+    parser.add_argument("--gtfs-dir", default="input/gtfs5bus", help="Path to GTFS folder.")
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="Service date to analyse (YYYY-MM-DD). Default: a typical weekday.",
+    )
+    parser.add_argument(
+        "--reference-stop",
+        default=None,
+        help="Stop name where route-level headways are measured. "
+        "Default: the busiest stop name served in every direction.",
+    )
     parser.add_argument(
         "--output-dir",
         default="output/bus5_density",
@@ -35,43 +54,6 @@ def parse_args() -> argparse.Namespace:
         help="How many highest-departure stops to keep per direction.",
     )
     return parser.parse_args()
-
-
-def parse_time_to_seconds(value: str) -> int | None:
-    parts = (value or "").strip().split(":")
-    if len(parts) != 3:
-        return None
-    try:
-        h, m, s = map(int, parts)
-    except ValueError:
-        return None
-    if not (0 <= h <= 99 and 0 <= m <= 59 and 0 <= s <= 59):
-        return None
-    return h * 3600 + m * 60 + s
-
-
-def parse_yyyymmdd(value: str) -> date:
-    return datetime.strptime(value, "%Y%m%d").date()
-
-
-def daterange(start: date, end: date):
-    d = start
-    while d <= end:
-        yield d
-        d += timedelta(days=1)
-
-
-def gtfs_weekday_name(d: date) -> str:
-    names = [
-        "monday",
-        "tuesday",
-        "wednesday",
-        "thursday",
-        "friday",
-        "saturday",
-        "sunday",
-    ]
-    return names[d.weekday()]
 
 
 def bunching_index(cv_headway: float, short_ratio: float) -> float:
@@ -112,78 +94,15 @@ def load_routes(gtfs_dir: Path, line: str, route_type: str) -> set[str]:
     return route_ids
 
 
-def load_trips(gtfs_dir: Path, route_ids: set[str]) -> tuple[dict[str, str], Counter[str]]:
-    trip_service: dict[str, str] = {}
-    trips_per_service: Counter[str] = Counter()
-    with (gtfs_dir / "trips.txt").open("r", encoding="utf-8", errors="ignore", newline="") as f:
-        for row in csv.DictReader(f):
-            rid = (row.get("route_id") or "").strip()
-            if rid not in route_ids:
-                continue
-            tid = (row.get("trip_id") or "").strip()
-            sid = (row.get("service_id") or "").strip()
-            if tid:
-                trip_service[tid] = sid
-                if sid:
-                    trips_per_service[sid] += 1
-    return trip_service, trips_per_service
-
-
-def load_active_dates_by_service(gtfs_dir: Path, service_ids: set[str]) -> dict[str, set[date]]:
-    active: dict[str, set[date]] = {sid: set() for sid in service_ids}
-
-    with (gtfs_dir / "calendar.txt").open("r", encoding="utf-8", errors="ignore", newline="") as f:
-        for row in csv.DictReader(f):
-            sid = (row.get("service_id") or "").strip()
-            if sid not in service_ids:
-                continue
-            start_raw = (row.get("start_date") or "").strip()
-            end_raw = (row.get("end_date") or "").strip()
-            if not start_raw or not end_raw:
-                continue
-            start = parse_yyyymmdd(start_raw)
-            end = parse_yyyymmdd(end_raw)
-            flags = {
-                "monday": (row.get("monday") or "").strip() == "1",
-                "tuesday": (row.get("tuesday") or "").strip() == "1",
-                "wednesday": (row.get("wednesday") or "").strip() == "1",
-                "thursday": (row.get("thursday") or "").strip() == "1",
-                "friday": (row.get("friday") or "").strip() == "1",
-                "saturday": (row.get("saturday") or "").strip() == "1",
-                "sunday": (row.get("sunday") or "").strip() == "1",
-            }
-            for d in daterange(start, end):
-                if flags[gtfs_weekday_name(d)]:
-                    active[sid].add(d)
-
-    with (gtfs_dir / "calendar_dates.txt").open("r", encoding="utf-8", errors="ignore", newline="") as f:
-        for row in csv.DictReader(f):
-            sid = (row.get("service_id") or "").strip()
-            if sid not in service_ids:
-                continue
-            date_raw = (row.get("date") or "").strip()
-            ex_type = (row.get("exception_type") or "").strip()
-            if not date_raw:
-                continue
-            d = parse_yyyymmdd(date_raw)
-            if ex_type == "1":
-                active[sid].add(d)
-            elif ex_type == "2":
-                active[sid].discard(d)
-
-    return active
-
-
-def pick_peak_date(active_dates_by_service: dict[str, set[date]], trips_per_service: Counter[str]) -> tuple[date, int]:
-    trips_by_date: Counter[date] = Counter()
-    for sid, days in active_dates_by_service.items():
-        trips = trips_per_service.get(sid, 0)
-        for d in days:
-            trips_by_date[d] += trips
-    if not trips_by_date:
-        raise RuntimeError("No active service dates found for selected line.")
-    peak_date, peak_trips = max(trips_by_date.items(), key=lambda item: item[1])
-    return peak_date, int(peak_trips)
+def load_trips(gtfs_dir: Path, route_ids: set[str]) -> dict[str, dict[str, str]]:
+    trips: dict[str, dict[str, str]] = {}
+    for row in read_rows(gtfs_dir / "trips.txt"):
+        if (row.get("route_id") or "").strip() not in route_ids:
+            continue
+        tid = (row.get("trip_id") or "").strip()
+        if tid:
+            trips[tid] = row
+    return trips
 
 
 def load_stop_names(gtfs_dir: Path) -> dict[str, str]:
@@ -220,63 +139,45 @@ def load_trip_rows_for_day(
     return rows
 
 
-def infer_directions(
-    trip_rows: dict[str, list[tuple[int, str, int | None, int | None]]],
-    stop_names: dict[str, str],
-) -> dict[str, str]:
-    pair_counts: Counter[tuple[str, str]] = Counter()
-    trip_pair: dict[str, tuple[str, str]] = {}
-
-    for tid, rows in trip_rows.items():
-        ordered = sorted(rows, key=lambda item: item[0])
-        if not ordered:
-            continue
-        pair = (ordered[0][1], ordered[-1][1])
-        pair_counts[pair] += 1
-        trip_pair[tid] = pair
-
-    top_pairs = pair_counts.most_common(2)
-    if not top_pairs:
-        return {tid: "direction_1" for tid in trip_rows}
-
-    labels: dict[tuple[str, str], str] = {}
-    for i, (pair, _) in enumerate(top_pairs, start=1):
-        labels[pair] = (
-            f"direction_{i}: {stop_names.get(pair[0], pair[0])} -> {stop_names.get(pair[1], pair[1])}"
-        )
-
-    default_label = labels[top_pairs[0][0]]
-    return {tid: labels.get(trip_pair.get(tid, ("", "")), default_label) for tid in trip_rows}
+def pick_reference_stop(
+    stop_trips: dict[tuple[str, str], set[str]],
+    directions: set[str],
+    requested: str | None,
+) -> str:
+    """Busiest stop *name* that every direction serves (platforms differ per direction)."""
+    trips_by_name: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for (direction, name), trips in stop_trips.items():
+        trips_by_name[name][direction] += len(trips)
+    if requested:
+        if requested not in trips_by_name:
+            raise RuntimeError(f"Reference stop {requested!r} is not served on this date.")
+        return requested
+    shared = {n: d for n, d in trips_by_name.items() if set(d) >= directions}
+    if not shared:
+        raise RuntimeError("No stop is served in every direction; pass --reference-stop.")
+    return max(shared, key=lambda n: (sum(shared[n].values()), n))
 
 
 def compute_hourly_metrics(
     stop_departures: list[int],
     short_threshold: float,
 ) -> dict[int, dict[str, float | int]]:
-    by_hour: dict[int, list[int]] = defaultdict(list)
-    for t in sorted(stop_departures):
-        hour = (t // 3600) % 24
-        by_hour[hour].append(t)
+    # Headways are taken over the whole day, then each gap is assigned to the hour of the
+    # later departure. (Grouping departures by hour first would drop every gap that
+    # crosses an hour boundary.)
+    times = sorted(stop_departures)
+    departures_by_hour: Counter[int] = Counter((t // 3600) % 24 for t in times)
+    gaps_by_hour: dict[int, list[float]] = defaultdict(list)
+    for a, b in zip(times, times[1:]):
+        if b > a:
+            gaps_by_hour[(b // 3600) % 24].append((b - a) / 60.0)
 
     result: dict[int, dict[str, float | int]] = {}
     for hour in range(24):
-        departures = by_hour.get(hour, [])
-        if len(departures) < 2:
-            result[hour] = {
-                "departures": len(departures),
-                "headways_n": max(len(departures) - 1, 0),
-                "mean_headway_min": 0.0,
-                "median_headway_min": 0.0,
-                "cv_headway": 0.0,
-                "short_ratio": 0.0,
-                "bunching_index": 0.0,
-            }
-            continue
-
-        hw = [(b - a) / 60.0 for a, b in zip(departures, departures[1:]) if b > a]
+        hw = gaps_by_hour.get(hour, [])
         if not hw:
             result[hour] = {
-                "departures": len(departures),
+                "departures": departures_by_hour.get(hour, 0),
                 "headways_n": 0,
                 "mean_headway_min": 0.0,
                 "median_headway_min": 0.0,
@@ -291,7 +192,7 @@ def compute_hourly_metrics(
         short_ratio = sum(1 for x in hw if x < short_threshold) / len(hw)
 
         result[hour] = {
-            "departures": len(departures),
+            "departures": departures_by_hour.get(hour, 0),
             "headways_n": len(hw),
             "mean_headway_min": round(mean_hw, 3),
             "median_headway_min": round(statistics.median(hw), 3),
@@ -445,18 +346,24 @@ def plot_key_stop_heatmap(
 
 def write_summary(
     path: Path,
-    peak_date: date,
-    peak_trips: int,
+    service_date: date,
+    day_trips: int,
+    date_reason: str,
+    reference_stop: str,
+    trips_by_direction: Counter[str],
     direction_metrics: dict[str, dict[int, dict[str, float | int]]],
     key_stop_metrics: dict[tuple[str, str, str], dict[int, dict[str, float | int]]],
 ) -> None:
     with path.open("w", encoding="utf-8") as f:
-        f.write("Bus 5 bunching report\n")
+        f.write("Bus 5 bunching report (scheduled timetable, not real-time)\n")
         f.write("=" * 60 + "\n")
-        f.write(f"Peak scheduled date: {peak_date.isoformat()}\n")
-        f.write(f"Peak scheduled trips: {peak_trips}\n")
+        f.write(f"Service date: {service_date.isoformat()} ({service_date:%A}), {date_reason}\n")
+        f.write(f"Scheduled trips that day: {day_trips}\n")
+        for direction, n in sorted(trips_by_direction.items()):
+            f.write(f"  {direction}: {n} trips\n")
+        f.write(f"Route-level headways measured at: {reference_stop}\n")
 
-        f.write("\nDirection-level peak bunching by hour\n")
+        f.write("\nDirection-level worst hour (at the reference stop)\n")
         f.write("-" * 60 + "\n")
         for direction in sorted(direction_metrics):
             best_hour = max(range(24), key=lambda h: float(direction_metrics[direction][h]["bunching_index"]))
@@ -491,50 +398,55 @@ def main() -> None:
     if not route_ids:
         raise RuntimeError("No matching routes found for line and route_type.")
 
-    trip_service, trips_per_service = load_trips(gtfs_dir, route_ids)
-    if not trip_service:
+    trips = load_trips(gtfs_dir, route_ids)
+    if not trips:
         raise RuntimeError("No trips found for selected routes.")
+    trips_per_service = Counter((row.get("service_id") or "").strip() for row in trips.values())
 
-    active_dates_by_service = load_active_dates_by_service(gtfs_dir, set(trips_per_service.keys()))
-    peak_date, peak_trips = pick_peak_date(active_dates_by_service, trips_per_service)
+    active = active_dates_by_service(gtfs_dir, set(trips_per_service))
+    service_date, day_trips, date_reason = pick_service_date(active, trips_per_service, args.date)
 
-    active_services = {sid for sid, days in active_dates_by_service.items() if peak_date in days}
-    active_trip_ids = {tid for tid, sid in trip_service.items() if sid in active_services}
+    active_services = {sid for sid, days in active.items() if service_date in days}
+    active_trip_ids = {tid for tid, row in trips.items() if row.get("service_id", "").strip() in active_services}
 
     stop_names = load_stop_names(gtfs_dir)
     trip_rows = load_trip_rows_for_day(gtfs_dir, active_trip_ids)
     if not trip_rows:
-        raise RuntimeError("No stop_times found for active trips on peak date.")
+        raise RuntimeError(f"No stop_times found for trips running on {service_date}.")
 
-    direction_by_trip = infer_directions(trip_rows, stop_names)
+    direction_by_trip = direction_labels(trips, trip_rows, stop_names)
+    trips_by_direction = Counter(direction_by_trip.values())
 
-    # Collect departures by direction and by (direction, stop).
-    # Direction-level metrics use trip-start departures only.
-    direction_departures: dict[str, list[int]] = defaultdict(list)
+    # Departure times per (direction, stop) and which trips serve each stop name.
     stop_direction_departures: dict[tuple[str, str, str], list[int]] = defaultdict(list)
-
+    stop_name_trips: dict[tuple[str, str], set[str]] = defaultdict(set)
     for tid, rows in trip_rows.items():
-        direction = direction_by_trip.get(tid, "direction_1")
-        ordered = sorted(rows, key=lambda item: item[0])
-        if ordered:
-            first_dep = ordered[0][2] if ordered[0][2] is not None else ordered[0][3]
-            if first_dep is not None:
-                direction_departures[direction].append(first_dep)
-
+        direction = direction_by_trip[tid]
         for _, sid, dep, arr in rows:
             t = dep if dep is not None else arr
             if t is None:
                 continue
-            stop_direction_departures[(direction, sid, stop_names.get(sid, sid))].append(t)
+            name = stop_names.get(sid, sid)
+            stop_direction_departures[(direction, sid, name)].append(t)
+            stop_name_trips[(direction, name)].add(tid)
 
-    # Direction-level hourly metrics.
+    # Direction-level metrics: headways at one stop that (nearly) every trip passes.
+    # Trip start times are not comparable here, because bus 5 trips start at three
+    # different terminals (A Burgwedel, Nedderfeld, U Niendorf Markt).
+    reference_stop = pick_reference_stop(stop_name_trips, set(trips_by_direction), args.reference_stop)
     direction_hourly: dict[str, dict[int, dict[str, float | int]]] = {}
-    for direction, departures in direction_departures.items():
+    for direction in sorted(trips_by_direction):
+        departures = [
+            t
+            for (d, _, name), times in stop_direction_departures.items()
+            if d == direction and name == reference_stop
+            for t in times
+        ]
         direction_hourly[direction] = compute_hourly_metrics(departures, args.short_headway_min)
 
     # Key stops: top N by departures per direction.
     key_stop_hourly: dict[tuple[str, str, str], dict[int, dict[str, float | int]]] = {}
-    for direction in sorted(direction_departures):
+    for direction in sorted(trips_by_direction):
         candidates = [
             (key, len(values))
             for key, values in stop_direction_departures.items()
@@ -554,11 +466,15 @@ def main() -> None:
     write_key_stop_csv(key_stop_csv, key_stop_hourly)
     plot_direction_hourly(direction_png, direction_hourly)
     plot_key_stop_heatmap(key_stop_png, key_stop_hourly)
-    write_summary(summary_txt, peak_date, peak_trips, direction_hourly, key_stop_hourly)
+    write_summary(
+        summary_txt, service_date, day_trips, date_reason, reference_stop,
+        trips_by_direction, direction_hourly, key_stop_hourly,
+    )
 
     print("Bus 5 bunching analysis created")
-    print(f"Peak date used: {peak_date.isoformat()}")
-    print(f"Peak scheduled trips: {peak_trips}")
+    print(f"Service date: {service_date.isoformat()} ({date_reason})")
+    print(f"Scheduled trips: {day_trips} {dict(trips_by_direction)}")
+    print(f"Reference stop: {reference_stop}")
     print(f"Direction CSV: {direction_csv.resolve()}")
     print(f"Key-stop CSV: {key_stop_csv.resolve()}")
     print(f"Direction chart: {direction_png.resolve()}")

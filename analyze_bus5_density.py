@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import os
 from collections import Counter, defaultdict
 from io import BytesIO
 from pathlib import Path
@@ -13,6 +14,13 @@ from matplotlib.collections import LineCollection
 from matplotlib.colors import Normalize
 from PIL import Image
 
+from gtfs_common import active_dates_by_service, direction_labels, pick_service_date, read_rows
+
+# OpenStreetMap's tile policy asks for an identifying User-Agent and for tiles to be cached.
+# Set OSM_USER_AGENT to something that identifies you (e.g. with a contact URL).
+TILE_USER_AGENT = os.environ.get("OSM_USER_AGENT", "hamburg-bus5-gtfs-analysis/1.1")
+TILE_CACHE = Path(".tile_cache")
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -20,8 +28,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--gtfs-dir",
-        default="output/gtfs_hamburg",
+        default="input/gtfs5bus",
         help="GTFS directory containing routes, trips, stops, and stop_times.",
+    )
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="Service date to count (YYYY-MM-DD). Default: a typical weekday. "
+        "Without a single date, weekday, Saturday and Sunday timetables would be added together.",
     )
     parser.add_argument(
         "--output-dir",
@@ -120,16 +134,14 @@ def load_selected_routes(
     return selected
 
 
-def load_selected_trips(trips_path: Path, route_ids: set[str]) -> set[str]:
-    trip_ids: set[str] = set()
-    with trips_path.open("r", encoding="utf-8", errors="ignore", newline="") as f:
-        for row in csv.DictReader(f):
-            route_id = (row.get("route_id") or "").strip()
-            if route_id in route_ids:
-                trip_id = (row.get("trip_id") or "").strip()
-                if trip_id:
-                    trip_ids.add(trip_id)
-    return trip_ids
+def load_selected_trips(trips_path: Path, route_ids: set[str]) -> dict[str, dict[str, str]]:
+    trips: dict[str, dict[str, str]] = {}
+    for row in read_rows(trips_path):
+        if (row.get("route_id") or "").strip() in route_ids:
+            trip_id = (row.get("trip_id") or "").strip()
+            if trip_id:
+                trips[trip_id] = row
+    return trips
 
 
 def load_stops(stops_path: Path) -> dict[str, dict[str, float | str]]:
@@ -177,37 +189,6 @@ def collect_trip_rows(
             departure = parse_time_to_seconds((row.get("departure_time") or "").strip())
             rows_by_trip[trip_id].append((sequence, stop_id, arrival, departure))
     return rows_by_trip
-
-
-def build_direction_labels(
-    trip_rows: dict[str, list[tuple[int, str, int | None, int | None]]],
-    stops: dict[str, dict[str, float | str]],
-) -> dict[str, str]:
-    pair_counts: Counter[tuple[str, str]] = Counter()
-    first_last_by_trip: dict[str, tuple[str, str]] = {}
-
-    for trip_id, rows in trip_rows.items():
-        ordered = sorted(rows, key=lambda item: item[0])
-        if not ordered:
-            continue
-        first_stop = ordered[0][1]
-        last_stop = ordered[-1][1]
-        pair = (first_stop, last_stop)
-        first_last_by_trip[trip_id] = pair
-        pair_counts[pair] += 1
-
-    top_pairs = pair_counts.most_common(2)
-    if len(top_pairs) < 2:
-        return {trip_id: "all_trips" for trip_id in trip_rows}
-
-    labels: dict[tuple[str, str], str] = {}
-    for index, (pair, _) in enumerate(top_pairs, start=1):
-        origin = stops.get(pair[0], {}).get("stop_name", pair[0])
-        destination = stops.get(pair[1], {}).get("stop_name", pair[1])
-        labels[pair] = f"direction_{index}: {origin} -> {destination}"
-
-    fallback = labels[top_pairs[0][0]]
-    return {trip_id: labels.get(first_last_by_trip.get(trip_id, ("", "")), fallback) for trip_id in trip_rows}
 
 
 def build_density_metrics(
@@ -334,14 +315,21 @@ def fetch_basemap(bounds: tuple[float, float, float, float], zoom: int) -> tuple
 
     canvas = Image.new("RGB", ((max_x - min_x + 1) * 256, (max_y - min_y + 1) * 256))
     session = requests.Session()
-    session.headers.update({"User-Agent": "question-list-gtfs-analysis/1.0"})
+    session.headers.update({"User-Agent": TILE_USER_AGENT})
 
     for x in range(min_x, max_x + 1):
         for y in range(min_y, max_y + 1):
-            url = f"https://tile.openstreetmap.org/{zoom}/{x}/{y}.png"
-            response = session.get(url, timeout=30)
-            response.raise_for_status()
-            tile = Image.open(BytesIO(response.content)).convert("RGB")
+            cached = TILE_CACHE / str(zoom) / str(x) / f"{y}.png"
+            if cached.exists():
+                content = cached.read_bytes()
+            else:
+                url = f"https://tile.openstreetmap.org/{zoom}/{x}/{y}.png"
+                response = session.get(url, timeout=30)
+                response.raise_for_status()
+                content = response.content
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                cached.write_bytes(content)
+            tile = Image.open(BytesIO(content)).convert("RGB")
             canvas.paste(tile, ((x - min_x) * 256, (y - min_y) * 256))
 
     top_lat, left_lon = num2deg(min_x, min_y, zoom)
@@ -391,6 +379,9 @@ def add_basemap(ax: plt.Axes, bounds: tuple[float, float, float, float], zoom: i
 
     image, extent = basemap
     ax.imshow(image, extent=extent, origin="upper", alpha=0.78, zorder=0)
+    # Required attribution for OpenStreetMap tiles.
+    ax.text(0.99, 0.01, "© OpenStreetMap contributors", transform=ax.transAxes, ha="right", va="bottom",
+            fontsize=7, color="#333333", bbox={"facecolor": "white", "alpha": 0.7, "pad": 2, "linewidth": 0})
 
 
 def plot_segment_density(
@@ -519,6 +510,7 @@ def plot_hourly_by_direction(output_path: Path, hourly_by_direction: dict[str, C
 
 def write_summary(
     output_path: Path,
+    service_day: str,
     routes: list[dict[str, str]],
     trip_count: int,
     stop_counts: Counter[str],
@@ -532,10 +524,11 @@ def write_summary(
     peak_hour = hourly_counts.most_common(1)
 
     with output_path.open("w", encoding="utf-8") as f:
-        f.write("Bus line density analysis\n")
+        f.write("Bus line density analysis (one service day, scheduled timetable)\n")
         f.write("=" * 60 + "\n")
+        f.write(f"Service day: {service_day}\n")
         f.write(f"Matched routes: {len(routes)}\n")
-        f.write(f"Matched trips: {trip_count}\n")
+        f.write(f"Trips running that day: {trip_count}\n")
         f.write(f"Unique active stops: {len(stop_counts)}\n")
         f.write(f"Unique path segments: {len(segment_counts)}\n")
         f.write(f"Detected directions: {len(directional_segment_counts)}\n")
@@ -584,13 +577,23 @@ def main() -> None:
         raise RuntimeError("No matching routes found for the requested line and route type.")
 
     route_ids = {route["route_id"] for route in routes}
-    trip_ids = load_selected_trips(gtfs_dir / "trips.txt", route_ids)
-    if not trip_ids:
+    trips = load_selected_trips(gtfs_dir / "trips.txt", route_ids)
+    if not trips:
         raise RuntimeError("No trips found for the selected routes.")
+
+    # Count one service day only. The feed holds weekday, Saturday and Sunday timetables
+    # side by side; adding them all up gives numbers that don't belong to any real day.
+    trips_per_service = Counter((row.get("service_id") or "").strip() for row in trips.values())
+    active = active_dates_by_service(gtfs_dir, set(trips_per_service))
+    service_date, _, date_reason = pick_service_date(active, trips_per_service, args.date)
+    running = {sid for sid, days in active.items() if service_date in days}
+    trip_ids = {tid for tid, row in trips.items() if (row.get("service_id") or "").strip() in running}
+    day_label = f"{service_date:%a %d %b %Y}"
 
     stops = load_stops(gtfs_dir / "stops.txt")
     trip_rows = collect_trip_rows(gtfs_dir / "stop_times.txt", trip_ids)
-    direction_by_trip = build_direction_labels(trip_rows, stops)
+    stop_names = {sid: str(info["stop_name"]) for sid, info in stops.items()}
+    direction_by_trip = direction_labels(trips, trip_rows, stop_names)
     (
         stop_counts,
         segment_counts,
@@ -616,6 +619,7 @@ def main() -> None:
     write_hourly_csv(hourly_csv, hourly_counts, hourly_by_direction)
     write_summary(
         summary_txt,
+        f"{service_date.isoformat()} ({service_date:%A}), {date_reason}",
         routes,
         len(trip_ids),
         stop_counts,
@@ -630,7 +634,7 @@ def main() -> None:
         segment_counts,
         stops,
         bounds,
-        title=f"Bus {args.line} path density in Hamburg",
+        title=f"Bus {args.line} trips per segment, {day_label}",
         zoom=args.zoom,
     )
     plot_stop_density(
@@ -638,20 +642,20 @@ def main() -> None:
         stop_counts,
         stops,
         bounds,
-        title=f"Bus {args.line} stop density in Hamburg",
+        title=f"Bus {args.line} trips per stop, {day_label}",
         zoom=args.zoom,
     )
-    plot_hourly_activity(hourly_plot, hourly_counts, title=f"Bus {args.line} hourly segment density")
-    plot_hourly_by_direction(hourly_direction_plot, hourly_by_direction, title=f"Bus {args.line} hourly density by direction")
+    plot_hourly_activity(hourly_plot, hourly_counts, title=f"Bus {args.line} segment traversals per hour, {day_label}")
+    plot_hourly_by_direction(hourly_direction_plot, hourly_by_direction, title=f"Bus {args.line} segment traversals per hour by direction, {day_label}")
 
     for direction in sorted(directional_segment_counts):
-        safe_name = direction.split(":", 1)[0].replace("/", "_").replace(" ", "_")
+        safe_name = direction.split(" ", 1)[0]
         plot_segment_density(
             output_dir / f"bus5_path_density_{safe_name}.png",
             directional_segment_counts[direction],
             stops,
             bounds,
-            title=f"Bus {args.line} {direction}",
+            title=f"Bus {args.line} {direction}, {day_label}",
             zoom=args.zoom,
         )
         plot_stop_density(
@@ -659,7 +663,7 @@ def main() -> None:
             directional_stop_counts[direction],
             stops,
             bounds,
-            title=f"Bus {args.line} stop density {direction}",
+            title=f"Bus {args.line} stops, {direction}, {day_label}",
             zoom=args.zoom,
         )
 
@@ -670,7 +674,8 @@ def main() -> None:
     print("Bus density analysis created")
     print(f"Output directory: {output_dir.resolve()}")
     print(f"Matched routes: {len(routes)}")
-    print(f"Matched trips: {len(trip_ids)}")
+    print(f"Service day: {service_date.isoformat()} ({date_reason})")
+    print(f"Trips running that day: {len(trip_ids)}")
     print(f"Unique active stops: {len(stop_counts)}")
     print(f"Unique path segments: {len(segment_counts)}")
     print(f"Detected directions: {len(directional_segment_counts)}")
