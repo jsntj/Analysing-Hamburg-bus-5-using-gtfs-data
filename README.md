@@ -72,6 +72,36 @@ built from DELFI e.V.'s national dataset and published under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map tiles are
 © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 
+### What's in a GTFS feed
+
+GTFS (General Transit Feed Specification) is the standard format transit agencies use to
+publish timetables; it's what journey planners like Google Maps read. A feed is a zip of CSV
+files that link to each other by id:
+
+| File | What it holds | Bus 5 example |
+|---|---|---|
+| `agency.txt` | Who runs the service | Hamburger Verkehrsverbund (hvv) |
+| `routes.txt` | One row per line | route `1369_3`, short name `5`, type `3` (bus) |
+| `trips.txt` | One row per bus run, with its timetable (`service_id`) and direction | trip `50876415`, service `1`, direction `0` |
+| `stop_times.txt` | Every stop of every trip, in order, with times. Most of the feed is this file. | trip `50876415` leaves its first stop at `4:16:00` |
+| `stops.txt` | Every stop with its name and coordinates | HBF/Mönckebergstraße at 53.5516, 10.0043 |
+| `calendar.txt` | Which weekdays each timetable runs, and between which dates | service `1` = Monday to Friday, 8 Jan to 13 Dec 2025 |
+| `calendar_dates.txt` | Exceptions to that: holidays and extra days | on Thu 17 Apr 2025 several services are added and one is removed |
+| `feed_info.txt`, `attributions.txt` | Publisher, version and credits | hvv; DELFI e.V., GTFS.de |
+
+The chain is **route → trips → stop times → stops**, and **trips → service_id → calendar**.
+
+Two things about this data that are easy to miss:
+
+- **It's the plan, not what happened.** It says when buses are supposed to come. There's nothing
+  about where buses actually were, delays, or cancellations.
+- **A trip isn't a date.** "The 06:03 from A Burgwedel" is one row in `trips.txt`, but it runs on
+  every day its timetable is active. To know which buses run on a given day you have to expand
+  the calendar first. The bus 5 extract has 1,281 trips, but only 513 of them run on a normal
+  weekday.
+
+### The snapshot in this repo
+
 The full feed is about 320 MB zipped (2.4 GB of `stop_times.txt` alone), so it isn't in this
 repo. What is included is the bus 5 extract I used, in `input/gtfs5bus/`. It contains hvv's 2025
 timetable (valid 8 Jan to 13 Dec 2025).
@@ -140,6 +170,42 @@ Some details that matter:
   deviation of the gaps divided by their mean. 0 means perfectly even, 1 means very uneven. The
   weights are a judgement call; the short-gap share and CV are in the CSVs if you'd rather
   look at them directly.
+
+## How bus density is counted
+
+"Density" here means how many buses are scheduled to pass each stop and each stretch of road on
+one day. It all comes from counting rows in `stop_times.txt`.
+
+1. **Pick one day** and keep only the trips that run on it (see "Service day" above). For
+   Wed 8 Jan 2025 that's 513 trips.
+2. **Put each trip's stops in order** by `stop_sequence`. For example trip `50876408` runs
+   A Burgwedel 06:03 → U Niendorf Markt 06:17 → Nedderfeld 06:24 → Siemersplatz 06:25 → … →
+   Hauptbahnhof/ZOB 06:51, 32 stops in all.
+3. **Count.** For every trip, add 1 to:
+   - each stop it visits, which gives **stop density** (Nedderfeld: 257 buses that day), and
+   - each pair of consecutive stops, e.g. Nedderfeld → Siemersplatz, which gives
+     **segment density**: how many buses drive that stretch.
+4. **Split by hour.** Each segment is also counted in the hour the bus leaves the first of the
+   two stops. One bus driving one stretch counts once, so a 32-stop trip adds 31 to the hourly
+   total. The busiest hour is 08:00 with 822.
+5. **Split by direction:** towards Hauptbahnhof (`direction_id` 0) and towards Burgwedel (1).
+   Feeds without `direction_id` get it from the order in which a trip visits the stops.
+6. **Draw it.** Each segment is a straight line between its two stops on an OpenStreetMap
+   background, coloured and sized by its count.
+
+That's why the map steps up from the outer end into the city. Towards Hauptbahnhof, 115 buses
+start at A Burgwedel, 177 pass U Niendorf Markt once the trips starting there join, and all 257
+pass from Nedderfeld onwards.
+
+What these counts can't tell you:
+
+- **They're planned buses**, so delays, cancellations and real bunching aren't in them.
+- **Segments are straight lines** from stop to stop, not the actual streets. GTFS has an optional
+  `shapes.txt` for the real path, but this feed doesn't include it.
+- **A station can appear twice.** Each direction usually has its own platform with its own
+  `stop_id`, so lists of busiest stops can show the same name for both.
+- **Buses, not passengers.** GTFS has no passenger numbers, so a busy segment means many buses,
+  not necessarily many people.
 
 ## Outputs
 
